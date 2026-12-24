@@ -22,7 +22,7 @@ Nothing in this notice excludes or limits any liability that cannot legally be e
 The complete GNU General Public License version 3 is provided with the software.
 
 \subsection{Introduction}
-The Lund Radiation Analysis Computer Software (LuRaCs) is developed and maintained by the Department of Medical Radiation Physics at Lund University, Sweden. Its development originated from a project benchmarking citizen science radiation detectors, during which the need for a more standardised and versatile software platform became apparent. In particular, integrating data acquisition from multiple detectors, simulations, and subsequent analysis within a single application was identified as a means of simplifying experimental workflows and improving the consistency of future studies.
+The \textit{Lund University radiation computing suite} (LuRaCs) is developed and maintained by the Department of Medical Radiation Physics at Lund University, Sweden. Its development originated from a project benchmarking citizen science radiation detectors, during which the need for a more standardised and versatile software platform became apparent. In particular, integrating data acquisition from multiple detectors, simulations, and subsequent analysis within a single application was identified as a means of simplifying experimental workflows and improving the consistency of future studies.
 
 Developing and maintaining the software in-house also provides a foundation for implementing and evaluating advanced experimental methods, such as spectrum deconvolution. Furthermore, the existing software used for mobile gamma-ray spectroscopy at the department was no longer actively maintained and had become increasingly outdated. Given the importance of reliable radiation protection and emergency preparedness, the ability to operate independently of an internet connection was established as an additional design requirement. These needs were consequently incorporated into a single software development project.
 
@@ -34,14 +34,14 @@ This manual serves as both a user guide and a technical reference, documenting t
 
 If you use LuRaCs in your research or other projects, please cite the following publication when reporting or sharing your work:
 
-[Full reference to the accompanying publication]
+\textit{Bernfreed Ewald E, Axner M, Bernhardsson C. Lund University radiation computing suite (LuRaCs): a gamma spectroscopy software. Lund University, 2026. 1 s. (MA RADFYS; 01).}
 
 We thank the people who have worked on and contributed to this project.
 
 \begin{tabular}{ll}
     Erik Ewald, M.Sc. & Software Lead \\
     Christian Bernhardsson, Ph.D. & Project Supervisor \\
-    Malte Axner & Contributor \\
+    Malte Axner & Developer \\
     Sigurður Emil Pálsson, Ph.D. & Software Tester \\
 \end{tabular}
 
@@ -166,17 +166,19 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="0a2d", GROUP="users", MODE="0666"
 
 \textbf{Connecting a digiBase} requires the files containing the necessary firmware. These files can be found in the installation directories of the \texttt{Maestro} and \texttt{Gamma Vision} software provided by Ortec. LuRaCs does not provide these files. Users are responsible for acquiring these files in accordance with applicable licences. By importing these files to the driver library they can be reached by LuRaCs. In LuRaCs, select \texttt{File -> Import Drivers} and select the files. If they appear in \texttt{File -> Drivers} they can now be reached by LuRaCs.
 
+\textbf{Connecting an Indentifinder R400} is done through a USB cable but the device itself uses a network interface. A connection must therefore be made using \texttt{Connect Network}. Once the Identifinder is connected to the PC an IP-address should be displayed on the screen. Use this IP in the \texttt{Connect Network} dialog and select the model in the combobox.
+
 \subsection{Compatible file formats}
 LuRaCs is compatible with a selection of file formats, both standard and other third party formats. However, LuRaCs is not primarily intended to support general spectrum analysis. The user may consider other analysis applications for such purposes, e.g. InterSpec\footcite{SandialabsInterSpec2025} instead. 
 
 \begin{table}[H]
 \centering
-\caption{Compatible spectrum formats.}
+\caption{Spectrum formats compatible for import.}
 \label{tab:supported_formats}
-\begin{tabular}{@{}lll@{}}
+\begin{tabular}{p{.15\textwidth}p{.12\textwidth}p{.60\textwidth}}
 \toprule
-\textbf{Source}            & \textbf{Extension} & \textbf{Embedded data}                                        \\ \midrule
-Radiacode         & .xml      & Counts, background, live time, real time, calibration \\
+\textbf{Source} & \textbf{Extension} & \textbf{Embedded data} \\ \midrule
+RadiaCode         & .xml      & Counts, background, live time, real time, calibration \\
 \textit{Several}             & .n42      & Counts, background, live time, real time, calibration \\
 Ortec    & .spe      & Counts, live time, real time, calibration             \\
 Canberra & .tka      & Counts, live time, real time                          \\ \bottomrule
@@ -187,12 +189,39 @@ Canberra & .tka      & Counts, live time, real time                          \\ 
 \centering
 \caption{Compatible track formats.}
 \label{tab:supported_track_formats}
-\begin{tabular}{@{}lll@{}}
+\begin{tabular}{p{.15\textwidth}p{.12\textwidth}p{.60\textwidth}}
 \toprule
-\textbf{Source}            & \textbf{Extension} & \textbf{Embedded data} \\ \midrule
-Radiacode         & .rctrk & Geolocation for Count- \& Dose Rates \\ \bottomrule
+\textbf{Source} & \textbf{Extension} & \textbf{Embedded data} \\ \midrule
+Radiacode & .rctrk & Geolocation for Count- \& Dose Rates \\ \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{table}[H]
+\centering
+\caption{Spectrum formats compatible for export.}
+\label{tab:supported_export_formats}
+\begin{tabular}{p{.15\textwidth}p{.12\textwidth}p{.60\textwidth}}
+\toprule
+\textbf{Format} & \textbf{Extension} & \textbf{Embedded data} \\ \midrule
+\multicolumn{3}{l}{\textbf{Spectrum}} \\
+XML/N42         & .xml      & Complete spectrum, ROIs, Instrument. Extended N42 and LuRaCs standard format. \\
+CSV             & .csv      & Per channel, energy, counts, count rate \\
+MS Excel    & .xlsx      & Per channel, energy, counts, count rate \& ROIs \\
+\hline
+\multicolumn{3}{l}{\textbf{Spectrogram}} \\
+SQLite3 & .db & See spectrogram format. LuRaCs standard format. \\
+MS Excel & .xlsx & Meta data, optional full spectrogram \\
+\hline
+\multicolumn{3}{l}{\textbf{ROIs}} \\
+XML & .xml & Complete ROI data, imported as ROI references by LuRaCs \\
+CSV & .csv & ROI evaluation data and spectrum live time \\
+\hline
+\multicolumn{3}{l}{\textbf{Instrument}} \\
+XML & .xml & See Instrument format
+\\ \bottomrule
+\end{tabular}
+\end{table}
+
 
 \subsection{Package dependencies and Resources}
 We are grateful to the develops and maintainers of the packages used in the application. Both the projects that are included as dependencies and those that we forked and modified. All licences are collected in the \texttt{/licences} directory in the GitHub repo and packaged with compiled versions as well. Forked packages have their original licences and notices retained as they were in the original code, with our changed noted.
@@ -228,13 +257,14 @@ We are grateful to the develops and maintainers of the packages used in the appl
     \centering
     \caption{Forked projects that were used in the application.}
     \label{tab:forked_packages}
-    \begin{tabular}{ll}
+    \begin{tabular}{lll}
         \toprule
-        \textbf{Package} & \textbf{License} \\
+        \textbf{Package} & \textbf{License} & \textbf{GitHub Link} \\
         \midrule
-        \href{https://github.com/maplibre/maplibre-gl-js}{MapLibre GL JS} & BSD-3-Clause \\
-        \href{https://github.com/protomaps/PMTiles}{pmtiles} & BSD-3-Clause \\
-        \href{https://github.com/cdump/radiacode/tree/master}{readiacode} & MIT \\
+        \href{https://github.com/maplibre/maplibre-gl-js}{MapLibre GL JS} & BSD-3-Clause & \small\url{https://github.com/maplibre/maplibre-gl-js} \\
+        \href{https://github.com/protomaps/PMTiles}{pmtiles} & BSD-3-Clause & \small\url{https://github.com/protomaps/PMTiles} \\
+        \href{https://github.com/cdump/radiacode/tree/master}{readiacode} & MIT & \small\url{https://github.com/cdump/radiacode}\\
+        \href{https://github.com/physkael/digiBase/tree/main}{digiBase} & MIT & \small\url{https://github.com/physkael/digiBase}\\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -253,7 +283,7 @@ We are grateful to the develops and maintainers of the packages used in the appl
     \end{tabular}
 \end{table}
 
-\subsection{Terms \& Object Definitions}\label{sec:definitions}
+\subsection{Terms and Object Definitions}\label{sec:definitions}
 \paragraph{Spectrum} is a data object that contains count histograms from a radiation detector and associated meta data. A spectrum contains the following information:
 
 \begin{itemize}
@@ -296,7 +326,7 @@ If the detector used for acquiring the spectrum associated with the spectrogram 
     \item Energy Resolution.
     \item Intrinsic Energy Efficiency.
 \end{itemize}
-A \textit{Unique Instrument} represents a specific detector of a certain model. The \textit{Generic Instruments} serve as a basis for quickly making a new \textit{Unique Instrument}. A \textit{Unique Instrument} can store the same information as a \textit{Generic Instrument} in addition to an energy calibration and uses a serial number for identification. \textit{Unique Instruments} can be assigned to a spectrum from which certain tools can pull required data for calculations and they can store the energy calibration for instruments that do not store it themselves.
+A \textit{Unique Instrument} represents a specific detector of a certain model, like 'digiBase\_ 12345'. The \textit{Generic Instruments} serve as a basis for quickly making a new \textit{Unique Instrument}. A \textit{Unique Instrument} can store the same information as a \textit{Generic Instrument} in addition to an energy calibration and uses a serial number for identification. \textit{Unique Instruments} can be assigned to a spectrum from which certain tools can pull required data for calculations and they can store the energy calibration for instruments that do not store it themselves.
 
 \paragraph{Detector} denotes an external instrument for detecting radiation that LuRaCs can sample data from. This is in contrast to an \textit{Instrument} which represent detector parameters and not the detector itself. They can be connected through USB, Bluetooth or a network. Each type of detector have their own 'client'. LuRaCs interacts with detectors through clients which contain the code needed to interact with the physical detector but each client can be implemented differently. However, the end-user interacts with the detectors the same way no matter how the client is coded. This structure makes detector implementations in LuRaCs flexible and easily extensible.
 
@@ -311,7 +341,7 @@ A \textit{Unique Instrument} represents a specific detector of a certain model. 
         CPS & Counts Per Second \\
         CsI & Caesium-Iodide scintillator \\
         HPGe & High Purity Germanium semi-conductor \\
-        LuRaCs & Lund Radiation analysis Computer software \\
+        LuRaCs & Lund University radiation computing suite \\
         GPS & Global Positioning System \\
         GUI & Graphical User Interface \\
         ML-EM & Maximum Likelihood - Expectation Maximisation \\

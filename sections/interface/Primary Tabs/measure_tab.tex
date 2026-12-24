@@ -29,3 +29,55 @@ The measure tab allows for making controlled measurements with a simplified inte
     \caption{Report Form opened by pressing (7.) in \autoref{fig:measure_view}.}
     \label{fig:report_form}
 \end{figure}
+
+Bellow is an example of a measurement report, XML-content is excluded. For the contained XML-schema see \autoref{tab:measurement-report-xml}.
+
+\begin{minted}[
+    framesep=2mm,
+    baselinestretch=1.2,
+    bgcolor=backcolour,
+    fontsize=\footnotesize,
+    breaklines
+    ]{xml}
+<?xml version='1.0' encoding='UTF-8'?>
+<!--
+======================
+| Measurement Report |
+======================
+
+Date: 2026-10-23 11:22:14.071757
+Creator: Erik Ewald
+Location: MSF, Malmö, Sweden (Long: 55.589395, Lat: 13.001006)
+Detector: R400_192.168.154.141
+
+Weather: Clear
+Wind Direction: NW
+Wind Speed: 5.8 m/s
+Air Temperature: 13.4 C
+
+Remarks: Taken inside; FG: Radium antique; BG: My office
+
+== Foreground Summary ==
+Start: 2026-10-23 11:18:31.942478
+Measurement Time: 120.70 s
+Accumulated Counts: 69327
+Accumulated Dose: 0.0233 uSv
+Mean Count Rate: 574.03 /s
+Mean Dose Rate: 0.693 uSv/h
+Stops: ['2026-10-23 11:18:31.944114']
+
+== Background Summary ==
+Start: 2026-10-23 11:15:57.945323
+Measurement Time: 120.00 s
+Accumulated Counts: 13852
+Accumulated Dose: 0.0045 uSv
+Mean Count Rate: 116.14 /s
+Mean Dose Rate: 0.135 uSv/h
+Stops: ['2026-10-23 11:15:57.949149']
+
+========================
+-->
+<RadInstrumentData xmlns="http://physics.nist.gov/N42/2011/N42" xmlns:LRC="https://example.com/n42/extensions" n42DocUUID="11cc60c6-dff1-4ca2-aea2-d86ffd46ea0f" n42DocDateTime="2026-10-17T22:04:38.718337Z">
+...
+</RadInstrumentData>
+\end{minted}

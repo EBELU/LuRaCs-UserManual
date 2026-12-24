@@ -26,9 +26,12 @@ The settings contain modifiable parameters that affect the running of the progra
     \item \textbf{Advanced} contains advanced options that most users rarely need to change.
 \end{itemize}
 \paragraph{RunManager} 
-The RunManager handles connecting and sampling instruments. It owns its own thread running an async event loop, this to avoid instrument sampling being affected by events in the GUI thread and vice versa. Threadsafe communications are handled using Qt signals. The RunManager also owns the \textbf{SpectrogramManager} which tracks spectrogram and manages spectrogram ROIs.
+The RunManager handles connecting and sampling instruments. It owns its own thread running an async event loop, this to avoid instrument sampling being affected by events in the GUI thread and vice versa. Threadsafe communications are handled using Qt signals. 
+
+\paragraph{SpectrogramManager} tracks spectrograms and manages spectrogram ROIs. It creates the data buffers used by the mapping function for drawing markers on the map.
+
 \paragraph{ScriptEngine} 
-The ScriptEngine is responsible for converting text commands into actions. Like the RunManager it owns it own thread and communications are made using Qt signals. Available commands are described in the section on the CLI. 
+The ScriptEngine is responsible for converting text commands into actions. Like the RunManager it owns its own thread and communications are made using Qt signals. Available commands are described in the section on the CLI. 
 \paragraph{Log} The Log exports a reference to the python logger "Application".
 \paragraph{IOManager} The IOManager provides functions for import and export of various files and manages indexes of internally stored file for the Data Store.
 \paragraph{SpectrumManager} The SpectrumManager is one of the most critical parts of the application. It owns all spectra, both from files and devices. Modifications of spectra are handles through it. It also owns the following components.
@@ -450,8 +453,123 @@ ROIs and Instrument data are stored as an extension to the N42 standard using th
     \end{tabular}
 \end{table}
 
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.35\textwidth}
+                  >{\raggedright\arraybackslash}p{0.18\textwidth}
+                  >{\raggedright\arraybackslash}p{0.37\textwidth}}
+    \caption{Measurement report information stored in XML.}
+    \label{tab:measurement-report-xml} \\
 
+    \toprule
+    \textbf{XML field} & \textbf{Python type} & \textbf{Description} \\
+    \midrule
+    \endfirsthead
 
+    \multicolumn{3}{c}{\tablename\ \thetable{} -- continued from previous page} \\
+    \toprule
+    \textbf{XML field} & \textbf{Python type} & \textbf{Description} \\
+    \midrule
+    \endhead
+
+    \midrule
+    \multicolumn{3}{r}{Continued on next page} \\
+    \endfoot
+
+    \bottomrule
+    \endlastfoot
+
+    \url{MeasurementReport/Date}
+        & \texttt{datetime}
+        & Date and time when the measurement report was generated. \\
+
+    \url{MeasurementReport/Foreground/Start}
+        & \texttt{datetime}
+        & Start time of the foreground measurement. \\
+
+    \url{MeasurementReport/Foreground/MeanCountRate}
+        & \texttt{float}
+        & Mean count rate during the foreground measurement, in counts per second. \\
+
+    \url{MeasurementReport/Foreground/MeanDoseRate}
+        & \texttt{float}
+        & Mean dose rate during the foreground measurement, in microsieverts per hour. \\
+
+    \url{MeasurementReport/Foreground/Stops}
+        & \texttt{list[datetime]}
+        & Timestamps for when a running measurement was stopped. \\
+
+    \url{MeasurementReport/Foreground/CountRatePoints}
+        & \texttt{list[float]}
+        & Recorded count-rate values during the foreground measurement, in counts per second. \\
+
+    \url{MeasurementReport/Foreground/DoseRatePoints}
+        & \texttt{list[float]}
+        & Recorded dose-rate values during the foreground measurement, in microsieverts per hour. \\
+
+    \url{MeasurementReport/Foreground/TimePoints}
+        & \texttt{list[float]}
+        & Time offsets corresponding to the foreground measurement points, in seconds. \\
+
+    \url{MeasurementReport/Background/Start}
+        & \texttt{datetime}
+        & Start time of the background measurement. \\
+
+    \url{MeasurementReport/Background/MeanCountRate}
+        & \texttt{float}
+        & Mean count rate during the background measurement, in counts per second. \\
+
+    \url{MeasurementReport/Background/MeanDoseRate}
+        & \texttt{float}
+        & Mean dose rate during the background measurement, in microsieverts per hour. \\
+
+    \url{MeasurementReport/Background/Stops}
+        & \texttt{list[datetime]}
+        & Timestamps for when a running measurement was stopped. \\
+
+    \url{MeasurementReport/Background/CountRatePoints}
+        & \texttt{list[float]}
+        & Recorded count-rate values during the background measurement, in counts per second. \\
+
+    \url{MeasurementReport/Background/DoseRatePoints}
+        & \texttt{list[float]}
+        & Recorded dose-rate values during the background measurement, in microsieverts per hour. \\
+
+    \url{MeasurementReport/Background/TimePoints}
+        & \texttt{list[float]}
+        & Time offsets corresponding to the background measurement points, in seconds. \\
+
+    \url{MeasurementReport/MetaData/Creator}
+        & \texttt{str}
+        & Name or identifier of the creator of the measurement report. \\
+
+    \url{MeasurementReport/MetaData/Location/@longitude}
+        & \texttt{float}
+        & Longitude of the measurement location, in decimal degrees. \\
+
+    \url{MeasurementReport/MetaData/Location/@latitude}
+        & \texttt{float}
+        & Latitude of the measurement location, in decimal degrees. \\
+
+    \url{MeasurementReport/MetaData/Weather}
+        & \texttt{str}
+        & Description of the weather conditions during the measurement. \\
+
+    \url{MeasurementReport/MetaData/WindDirection}
+        & \texttt{str}
+        & Wind direction during the measurement. \\
+
+    \url{MeasurementReport/MetaData/WindSpeed}
+        & \texttt{float}
+        & Wind speed during the measurement, in metres per second. \\
+
+    \url{MeasurementReport/MetaData/AirTemperature}
+        & \texttt{float}
+        & Air temperature during the measurement, in degrees Celsius. \\
+
+    \url{MeasurementReport/MetaData/Remarks}
+        & \texttt{str}
+        & Optional free-text remarks associated with the measurement report. Line brakes are separated with ';'.\\
+
+\end{longtable}
 
 
  

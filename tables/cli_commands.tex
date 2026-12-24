@@ -44,28 +44,42 @@
     \hline
 
     % ============================================================
-    % Device Management
+    % Detector Management
     % ============================================================
 
-    \multicolumn{2}{l}{\textbf{Device Management}} \\
+    \multicolumn{2}{l}{\textbf{Detector Management}} \\
 
-    \texttt{device scan usb} &
+    \texttt{detector scan usb} &
         Scan for connected USB devices. \\
 
-    \texttt{device scan ble} &
+    \texttt{detector scan ble} &
         Scan for nearby Bluetooth Low Energy devices. \\
 
-    \texttt{device connect usb <device>} &
-        Connect to a USB device matching the specified name. \\
+    \texttt{detector connect usb <detector>} &
+        Connect to a USB detector matching the specified name. \\
 
-    \texttt{device connect ble <device1> [device2 ...]} &
+    \texttt{detector connect ble <device1> [device2 ...]} &
         Connect to one or more Bluetooth Low Energy devices. \\
 
-    \texttt{device disconnect <device>} &
-        Disconnect the specified device. \\
+    \texttt{detector disconnect <detector>} &
+        Disconnect the specified detector. \\
 
-    \texttt{device disconnect all} &
+    \texttt{detector disconnect all} &
         Disconnect all connected devices. \\
+
+    \hline
+
+    % ============================================================
+    % GPS Management
+    % ============================================================
+
+    \multicolumn{2}{l}{\textbf{GPS Management}} \\
+
+    \texttt{gps connect} &
+        Connects to the first serial port in use. \\
+
+    \texttt{gps connect <port name>} &
+        Connects a GPS at the given serial port name. \\
 
     \hline
 
@@ -170,8 +184,8 @@
 
     \multicolumn{2}{l}{\textbf{Spectrogram Management}} \\
 
-    \texttt{spectrogram start <device>} &
-        Start a spectrogram for the specified device. \\
+    \texttt{spectrogram start <detector>} &
+        Start a spectrogram for the specified detector. \\
 
     \texttt{spectrogram start all} &
         Start spectrograms for all connected devices. \\

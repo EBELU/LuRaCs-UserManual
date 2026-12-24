@@ -1,2 +1,20 @@
 \subsubsection{Efficiency}
 The intrinsic efficiency is an important detector property and describes the fraction of photons hitting the detector that is actually detected.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = .9\linewidth]{images/interface/gtools_int_eff.jpg}
+    \caption{Intrinsic efficiency window with peak data from Eu-152, Ba-133 and Co-60 measured with a RadiaCode-110.}
+    \label{fig:gtools_int_eff}
+    \begin{flushleft}
+        \begin{enumerate}
+            \item List of ROIs with fitted peaks. The source associated with peak is chosen in the combobox, it contains the same sources as listed in(2.).
+            \item Source list. The selected source can be modified in the fields to the right.
+            \item A source list can be exported to \textit{json} and then imported again, allowing sources to be reused without having to enter all parameters again.
+            \item Selector for the instrument the results should be written to.
+            \item Area of the detectors, from which the sold angle will be calculated employing the small angle approximation. $\Omega = \frac{A}{4\pi d}$, where $A$ is the detector area and $d$ is the source-detector distance.
+            \item If checked the function optimisation will be weighted based on the relative uncertainty of each datapoint.
+            \item Plot of the datapoints with error bars and the fitted function.
+        \end{enumerate}
+    \end{flushleft}
+\end{figure}

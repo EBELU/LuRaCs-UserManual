@@ -36,8 +36,29 @@ Displays information about loaded spectra, both from files (which ones, write ou
         Save & Save the spectrum to the Data Library. \\
         Export & Export the spectrum to a standalone file in the following formats: \texttt{XML}, \texttt{CSV}, \texttt{xlsx}. \\
         Hide/Show & Toggle visibility of the spectrum in the spectrum view. ROIs are not applied to hidden spectra. \\
-        Edit & Edit properties of the spectrum, see \autoref{}. \\
+        Edit & Edit properties of the spectrum, see \autoref{fig:spectrum_edit_dialog}. \\
         Remove Spectrum & Remove the spectrum and disconnect a detector associated with the spectrum.
     \\ \bottomrule
     \end{tabular}
 \end{table}
+
+A loaded spectrum can be edited and some properties changed. This done by pressing the 'Edit'-option in the dropdown options menu, described in \autoref{tab:spectrum_info_options_menu}. \textbf{OBS!} A spectrum that is directly sampled from a connected detectors can not have its name changed. Instead save an instance with the 'Save' option and then give it the desired name. The dialog for editing a spectrum is shown in \autoref{fig:spectrum_edit_dialog}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = .5\linewidth]{images/interface/spectrum_edit_dialog.jpg}
+    \caption{Spectrum edit dialog for a spectrum with a background and no selected instrument.}
+    \label{fig:spectrum_edit_dialog}
+    \begin{flushleft}
+        \begin{enumerate}
+            \item Spectrum name. Can be changed on this line if the spectrum is not connected to a detector.
+            \item Free hand comment.
+            \item Polynomial coefficients of the calibration on the form $a0 + a1*E + a2 * E^2+\dots$.
+            \item Name of the background spectrum. If the background has not been set from inside LuRaCs this will likely have the same name as the whole spectrum.
+            \item Spectrum and background preview. Y-axis is in units of CPS.
+            \item Open a file selection window for importing an external spectrum file to be used a the background
+            \item A list of spectra stored in the Data Library show for selection as background spectrum.
+            \item A list of \texttt{Unique Instruments} stored in the Data Library that can be assigned to the spectrum.
+        \end{enumerate}
+    \end{flushleft}
+\end{figure}

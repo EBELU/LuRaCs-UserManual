@@ -1,0 +1,70 @@
+\section{Testing Reports}
+\subsection{Comparing a deconvolved scintillator to an HPGe detector}
+The deconvolution tool was tested by measuring a Th-232 source with a scintillation detector and a high resolution HPGe detector. Th-232 has several peaks originating from daughter nuclides at different energies that often overlap, making Th-232 a good case study. The scintillator spectrum was convolved and the observed peaks were compared with those seen in the HPGe spectrum. The scintillator used was a RadiaCode-110 and the HPGe was an Ortec Ametek Detective X. The measurements are qualitative and the activity of the source was not well defined, estimated to ~\qty{100}{\kilo\becquerel}.
+
+The response matrix used were created with the GEANT4 Monte Carlo toolkit\footcite{ALLISON2016186}. The radiation field was a parallel beam covering the face of the detector crystal with energies ranging from \qty{25}{\kilo\electronvolt} to \qty{3000}{\kilo\electronvolt}. The response matrix is provided in LuRaCs-Xe (\autoref{sec:luracs-xe}).
+
+ML-EM was run for 500 iterations. Resulting spectra are shown with annotations bellow.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = .95\linewidth]{images/appendix/tests/deconv_lowE.jpg}
+    \caption{Low energy range of the spectra. Shown spectra are: The original RadiaCode-110 spectrum, the deconvolved RadiaCode-110 spectrum and the Detective X spectrum. The blue lines are expected emission lines from the Th-232 decay chain.}
+    \label{fig:deconv_lowE}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = .95\linewidth]{images/appendix/tests/deconv_midE.jpg}
+    \caption{Mid energy range of the spectra. Shown spectra are: The original RadiaCode-110 spectrum, the deconvolved RadiaCode-110 spectrum and the Detective X spectrum. The blue lines are expected emission lines from the Th-232 decay chain.}
+    \label{fig:deconv_midE}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = .95\linewidth]{images/appendix/tests/deconv_highE.jpg}
+    \caption{High energy range of the spectra. Shown spectra are: The original RadiaCode-110 spectrum, the deconvolved RadiaCode-110 spectrum and the Detective X spectrum. The blue lines are expected emission lines from the Th-232 decay chain.}
+    \label{fig:deconv_highE}
+\end{figure}
+
+\subsection{Creating intrinsic efficiency and energy resolution calibrations}
+
+Intrinsic efficiency and energy resolution was calculated for the detectors RadiaCode-103, -103G and -110 and Raysid using the built in Efficiency tool. 
+
+The setup used point sources with with well defined activity (secondary standard sources).
+Source-detector distance was \qty{20}{\centi\meter} for the he Radiacode detectors \qty{25}{\centi\meter} for the Raysid. 
+
+Activity of sources are listed in \autoref{tab:nuclide_activities}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Measured activities of the reference nuclides.}
+    \label{tab:nuclide_activities}
+    \begin{tabular}{lc}
+        \toprule
+        Nuclide & Activity (kBq) \\
+        \midrule
+        Eu-152 & $341 \pm 10$ \\
+        Ba-133 & $292 \pm 8$  \\
+        Co-60  & $225 \pm 6$  \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Peaks that consisted of more than one unresolved emission were excluded. For instance, the \qty{276}{\kilo\electronvolt} peak of Ba-133 count not be resolved from the \qty{303}{\kilo\electronvolt} peak and were thus not included.
+
+The measured spectra and calibrated instruments are provided in LuRaCs-Xe (\autoref{sec:luracs-xe}). These results will be updated when more data is available.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = .8\linewidth]{images/appendix/tests/resolution.png}
+    \caption{Calculated energy resolutions for the RadiaCode-103, -103G and -110 and Raysid detectors.}
+    \label{fig:meas_resolution}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = .8\linewidth]{images/appendix/tests/int_eff.png}
+    \caption{Calculated intrinsic efficiencies for the RadiaCode-103, -103G and -110 and Raysid detectors.}
+    \label{fig:meas_int_eff}
+\end{figure}
